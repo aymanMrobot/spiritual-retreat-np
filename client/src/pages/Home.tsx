@@ -323,10 +323,10 @@ export default function Home() {
                 className="md:w-1/2 flex flex-col gap-4"
               >
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src="/images/IMG_2623.JPG" alt="Zaouia & Masjid Gatherings" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                  <img src="/images/zaouia-finished-hall.jpg" alt="Guests gathered on Moroccan carpets in the finished Zaouia, beneath the reed ceiling and arched glass windows" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                 </div>
                 <div className="aspect-[21/9] overflow-hidden">
-                  <img src="/images/zaouia_gathering.jpg?v=2" alt="Spiritual Music" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                  <img src="/images/zaouia-nasheed-ensemble.jpg" alt="Three musicians playing qanun, violin and frame drum for an evening of nasheeds in the Zaouia" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                 </div>
               </motion.div>
               <motion.div
