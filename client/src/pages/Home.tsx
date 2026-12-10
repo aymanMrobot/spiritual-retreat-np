@@ -402,9 +402,9 @@ export default function Home() {
             </div>
 
             <div className="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Triple Suite */}
+              {/* Triple Room */}
               <div className="border border-border p-8 hover:border-primary/50 transition-colors duration-300 bg-card">
-                <h3 className="font-serif text-2xl mb-2">Triple Suite</h3>
+                <h3 className="font-serif text-2xl mb-2">Triple Room</h3>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6">Shared Occupancy • Per Person / Night</p>
 
                 <div className="space-y-4">
@@ -423,10 +423,10 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Double Suite */}
+              {/* Double Room */}
               <div className="border border-border p-8 hover:border-primary/50 transition-colors duration-300 bg-card relative overflow-hidden">
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-[10px] uppercase tracking-widest px-3 py-1">Popular</div>
-                <h3 className="font-serif text-2xl mb-2">Double Suite</h3>
+                <h3 className="font-serif text-2xl mb-2">Double Room</h3>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6">Shared Occupancy • Per Person / Night</p>
 
                 <div className="space-y-4">
@@ -509,7 +509,7 @@ export default function Home() {
               <h3 className="font-serif text-2xl mb-4 text-gold">Group Booking Conditions</h3>
               <ul className="space-y-4 text-white/80 font-light text-sm list-none">
                 <li className="flex gap-3"><span className="text-gold mt-0.5">•</span> <span>Pre-booking of dates can be granted for a 1-month period</span></li>
-                <li className="flex gap-3"><span className="text-gold mt-0.5">•</span> <span>Minimum stay: 5 nights</span></li>
+                <li className="flex gap-3"><span className="text-gold mt-0.5">•</span> <span>Minimum stay: 3 nights</span></li>
                 <li className="flex gap-3"><span className="text-gold mt-0.5">•</span> <span>Deposit of 30% to confirm booking</span></li>
                 <li className="flex gap-3"><span className="text-gold mt-0.5">•</span> <span>Balance of 70% to be wired 1 month before arrival</span></li>
                 <li className="flex gap-3"><span className="text-gold mt-0.5">•</span> <span>A variation of 20% in the number of participants is allowed</span></li>
