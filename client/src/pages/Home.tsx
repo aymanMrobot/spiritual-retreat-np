@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Leaf, Moon, Sun, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { RamadanProgram, SevenSaintsExcursion } from "@/components/RamadanProgram";
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
@@ -40,7 +41,8 @@ export default function Home() {
           </div>
 
           {/* Desktop Nav */}
-          <div className={`hidden md:flex items-center gap-8 font-sans text-sm tracking-widest uppercase ${scrolled ? "text-foreground" : "text-white"}`}>
+          <div className={`hidden lg:flex items-center gap-8 font-sans text-sm tracking-widest uppercase ${scrolled ? "text-foreground" : "text-white"}`}>
+            <a href="#ramadan" className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"><Moon className="w-3.5 h-3.5 text-gold" />Ramadan</a>
             <a href="#about" className="hover:text-primary transition-colors">Our Story</a>
             <a href="#experience" className="hover:text-primary transition-colors">The Retreat Experience</a>
             <a href="#retreats" className="hover:text-primary transition-colors">Dates & Pricing</a>
@@ -52,7 +54,7 @@ export default function Home() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className={`md:hidden p-2 ${scrolled || mobileMenuOpen ? "text-foreground" : "text-white"}`}
+            className={`lg:hidden p-2 ${scrolled || mobileMenuOpen ? "text-foreground" : "text-white"}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -61,7 +63,8 @@ export default function Home() {
 
         {/* Mobile Nav Content */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border shadow-lg py-6 px-4 flex flex-col gap-6 font-sans text-sm tracking-widest uppercase text-foreground">
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border shadow-lg py-6 px-4 flex flex-col gap-6 font-sans text-sm tracking-widest uppercase text-foreground">
+            <a href="#ramadan" className="inline-flex items-center gap-2 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}><Moon className="w-4 h-4 text-gold" />Ramadan 2027</a>
             <a href="#about" className="hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}>Our Story</a>
             <a href="#experience" className="hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}>The Retreat Experience</a>
             <a href="#retreats" className="hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}>Dates & Pricing</a>
@@ -91,6 +94,9 @@ export default function Home() {
             variants={staggerContainer}
             className="flex flex-col items-center gap-6"
           >
+            <motion.a variants={fadeIn} href="#ramadan" className="inline-flex items-center gap-2 border border-white/40 bg-black/25 backdrop-blur-sm px-4 py-2 text-[11px] tracking-[0.25em] uppercase text-white hover:bg-white hover:text-black transition-colors">
+              <Moon className="w-3.5 h-3.5 text-gold" /> Ramadan 2027 at Daba Village <ArrowRight className="w-3.5 h-3.5" />
+            </motion.a>
             <motion.span variants={fadeIn} className="font-sans text-sm md:text-base tracking-[0.3em] uppercase text-gold">
               Daba Village Retreats
             </motion.span>
@@ -119,6 +125,10 @@ export default function Home() {
           <span className="text-xs tracking-widest uppercase">Scroll</span>
         </div>
       </header>
+
+      <RamadanProgram />
+
+      <SevenSaintsExcursion />
 
       {/* Introduction */}
       <section id="about" className="py-24 md:py-32 bg-background relative overflow-hidden">
@@ -381,7 +391,7 @@ export default function Home() {
               <span className="text-primary font-sans text-xs tracking-[0.2em] uppercase">Accommodation</span>
               <h2 className="font-serif text-4xl md:text-5xl mt-4 mb-8">Your Home in Morocco</h2>
               <p className="text-muted-foreground font-light mb-4">
-                Our retreats are hosted at the beautiful Daba Village, featuring up to 16 bedrooms hosting up to 40 people.
+                Our retreats are hosted at Daba Village: 10 deluxe rooms, 3 superior rooms and a two-bedroom casita, for groups of up to 45 guests.
               </p>
               <p className="text-muted-foreground font-light mb-8 text-sm">
                 <span className="italic">
@@ -494,7 +504,7 @@ export default function Home() {
             <div>
               <h3 className="font-serif text-2xl mb-4 text-gold">Venue Exclusivity</h3>
               <ul className="space-y-4 text-white/80 font-light text-sm">
-                <li><strong>Full Exclusivity:</strong> Groups with a minimum of 15-room occupancy receive exclusive use of the entire venue.</li>
+                <li><strong>Full Exclusivity:</strong> Groups that book every room (all 10 deluxe rooms, 3 superior rooms and the casita) receive exclusive use of the entire venue.</li>
                 <li><strong>Retreat Space Exclusivity:</strong> Groups of 12–20 participants receive exclusive use of our dedicated retreat and meditation space.</li>
               </ul>
             </div>
