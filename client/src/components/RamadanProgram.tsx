@@ -5,13 +5,13 @@ import {
   Footprints,
   Moon,
   Music,
-  Sparkles,
   Star,
   Sunrise,
   Users,
   UtensilsCrossed,
   Feather,
   MapPin,
+  Wind,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -61,17 +61,18 @@ function Crescent({ className = "" }: { className?: string }) {
 
 const HIGHLIGHTS = [
   { icon: UtensilsCrossed, label: "Iftar every evening, included" },
+  { icon: Feather, label: "Durus with Baraka Blue after taraweeh" },
   { icon: Moon, label: "Taraweeh and qiyam in our zawiya" },
   { icon: BookOpen, label: "Quran hifz for adults and children" },
-  { icon: Feather, label: "Talks with Baraka Blue" },
+  { icon: Wind, label: "Breathing and Pilates classes" },
 ];
 
 const DAY = [
   {
     time: "Dawn",
     icon: Sunrise,
-    title: "Fajr and morning dhikr",
-    text: "Pray Fajr together, then stay for dhikr as the light comes up over the gardens and the Atlas on the horizon.",
+    title: "Fajr and dhikr in nature",
+    text: "Pray Fajr together, then take the morning adhkar outside, among the olive trees, as the light comes up over the Atlas.",
   },
   {
     time: "Morning",
@@ -81,9 +82,9 @@ const DAY = [
   },
   {
     time: "Late morning",
-    icon: Footprints,
-    title: "Walks and village visits",
-    text: "Nature walks through the orchards and out to the villages nearby, where Ramadan is lived simply and generously.",
+    icon: Wind,
+    title: "Breathing and Pilates",
+    text: "Gentle classes made for the fasting body: breathwork to steady the mind, and Pilates to keep you strong and supple through the month.",
   },
   {
     time: "After Dhuhr",
@@ -93,9 +94,9 @@ const DAY = [
   },
   {
     time: "Afternoon",
-    icon: Sparkles,
-    title: "Contemplating creation",
-    text: "Sit with the horses, walk among the animals of the farm, watch the light change. Tafakkur is part of the day, not a break from it.",
+    icon: Footprints,
+    title: "Walks, villages and the horses",
+    text: "Nature walks through the orchards, visits to the villages nearby, and quiet time with the horses and the animals of the farm.",
   },
   {
     time: "Before Maghrib",
@@ -106,14 +107,20 @@ const DAY = [
   {
     time: "Maghrib",
     icon: UtensilsCrossed,
-    title: "Iftar together",
-    text: "Break the fast as one table, with a Moroccan iftar from our kitchen. Iftar is included every evening.",
+    title: "Iftar as a community",
+    text: "Break the fast together with the whole community, guests and hosts alike, over a Moroccan iftar from our kitchen. Included every evening.",
   },
   {
     time: "Night",
+    icon: Moon,
+    title: "Taraweeh, then a dars",
+    text: "Isha and taraweeh in the zawiya, followed by a dars with Baraka Blue while the night is still young.",
+  },
+  {
+    time: "Late night",
     icon: Star,
-    title: "Taraweeh and qiyam",
-    text: "Isha and taraweeh in the zawiya, and qiyam al-layl, especially in the last ten nights.",
+    title: "Qiyam al-layl",
+    text: "Night prayer in the zawiya for those who want it, and above all in the last ten nights.",
   },
 ];
 
@@ -123,21 +130,21 @@ const PILLARS = [
     alt: "Guests gathering on carpets in the zawiya at Daba Village",
     eyebrow: "Khalwa",
     title: "Seclusion in the zawiya",
-    text: "For those who want to go further, time in khalwa in our zawiya and masjid: dhikr, Quran and prayer, away from the noise.",
-  },
-  {
-    img: "/images/quran-morning-light.jpg",
-    alt: "A Quran on a carved wooden stand in the morning light",
-    eyebrow: "Hifz",
-    title: "Quran for every age",
-    text: "Adults and children each have their own hifz circles, so families can come together and each person still moves forward.",
+    text: "For those who want to go further, time in khalwa in our zawiya and masjid: dhikr and prayer, away from the noise.",
   },
   {
     img: "/images/zaouia-reflection-journaling.jpg",
-    alt: "Guests listening and writing during a talk in the zawiya",
-    eyebrow: "Lectures",
-    title: "Evenings with Baraka Blue",
-    text: "Talks and reflections with the poet Baraka Blue, woven through the month.",
+    alt: "Guests sitting together and writing in the zawiya",
+    eyebrow: "Hifz",
+    title: "Memorisation for every age",
+    text: "Adults and children each have their own hifz circles, so families can come together and each person still moves forward.",
+  },
+  {
+    img: "/images/breathwork-courtyard.jpg",
+    alt: "Guests lying on mats beside the courtyard pool at dusk",
+    eyebrow: "Body and breath",
+    title: "Breathing and Pilates",
+    text: "Fasting asks a lot of the body. Short, gentle classes help you breathe deeply, stay mobile and keep your energy for the nights.",
   },
   {
     img: "/images/horse 2.webp",
@@ -147,6 +154,28 @@ const PILLARS = [
     text: "Horses in the arena, birds in the olive trees, the night sky over the farm. Time to notice what we usually rush past.",
   },
 ];
+
+const PACKAGES = [
+  {
+    nights: "5",
+    name: "Five nights",
+    text: "A first taste of Ramadan at Daba Village. Long enough to settle into the rhythm of the days and leave lighter.",
+  },
+  {
+    nights: "10",
+    name: "Ten nights",
+    text: "Any ten nights of the month, or the last ten, when the believers seek Laylat al-Qadr.",
+    featured: true,
+  },
+  {
+    nights: "30",
+    name: "The whole month",
+    text: "All of Ramadan, from the first taraweeh to the last. Time for real progress in hifz, for khalwa and for the deen.",
+  },
+];
+
+const packageMsg = (name: string) =>
+  encodeURIComponent(`Salam, I would like to know more about the Ramadan ${name.toLowerCase()} package at Daba Village.`);
 
 export function RamadanProgram() {
   return (
@@ -171,11 +200,12 @@ export function RamadanProgram() {
               <span className="italic text-[#e9c98a]">Daba Village</span>
             </h2>
             <p className="mt-6 text-lg md:text-xl text-white/85 font-light leading-relaxed">
-              A month to slow down, fast well and come back to the Quran, on a farm with its own zawiya and the Atlas on the horizon.
+              A month to slow down, fast well and turn back to Allah, on a farm with its own zawiya and the Atlas on the horizon.
             </p>
             <p className="mt-5 text-white/70 font-light leading-relaxed">
-              The days follow the rhythm of the prayers: Quran in the morning light, walks out to the villages, a circle of reminder after Dhuhr,
-              amdah and du'a as the sun goes down, iftar at one table, then taraweeh in the zawiya. Come for a few nights, for the last ten, or for the whole month.
+              The days follow the rhythm of the prayers: dhikr in nature at dawn, hifz circles, walks out to the villages, a circle of
+              reminder after Dhuhr, amdah and du'a as the sun goes down, iftar together as a community, then taraweeh and a dars with
+              Baraka Blue. Stay five nights, ten nights or the whole month.
             </p>
             <p className="mt-4 text-xs tracking-wide text-white/50">{RAMADAN_DATES}.</p>
 
@@ -189,10 +219,10 @@ export function RamadanProgram() {
                 Reserve your Ramadan stay <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#ramadan-day"
+                href="#ramadan-packages"
                 className="inline-flex items-center justify-center gap-2 border border-white/40 px-8 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white hover:text-[#0f1a24] transition-colors"
               >
-                See a day in Ramadan
+                See the packages
               </a>
             </div>
           </motion.div>
@@ -202,12 +232,12 @@ export function RamadanProgram() {
               <div className="aspect-[4/3] overflow-hidden border border-white/10">
                 <img
                   src="/images/community_suhbah.jpg"
-                  alt="Guests sharing a long dinner table under string lights in the garden"
+                  alt="Guests and hosts gathered for an evening meal under string lights in the garden"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="mt-3 text-xs text-white/55 font-light text-right">Iftar at one long table in the garden</figcaption>
+              <figcaption className="mt-3 text-xs text-white/55 font-light text-right">Iftar together, as one community</figcaption>
             </figure>
             <figure className="hidden md:block absolute -bottom-14 -left-8 w-[32%] border-[6px] border-[#0f1a24] shadow-2xl">
               <div className="aspect-[3/4] overflow-hidden">
@@ -222,9 +252,12 @@ export function RamadanProgram() {
           </motion.div>
         </div>
 
-        <motion.ul {...reveal} className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
-          {HIGHLIGHTS.map(({ icon: Icon, label }) => (
-            <li key={label} className="bg-[#0f1a24] p-5 md:p-6 flex items-start gap-3">
+        <motion.ul {...reveal} className="mt-24 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-px bg-white/10 border border-white/10">
+          {HIGHLIGHTS.map(({ icon: Icon, label }, i) => (
+            <li
+              key={label}
+              className={`bg-[#0f1a24] p-5 md:p-6 flex items-start gap-3 ${i === HIGHLIGHTS.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+            >
               <Icon className="w-5 h-5 text-[#e9c98a] shrink-0 mt-0.5" />
               <span className="text-sm md:text-[15px] text-white/85 font-light leading-snug">{label}</span>
             </li>
@@ -232,8 +265,59 @@ export function RamadanProgram() {
         </motion.ul>
       </div>
 
+      {/* Baraka Blue */}
+      <div id="baraka-blue" className="relative border-t border-white/10 bg-[#0c151e]">
+        <div className="container mx-auto px-4 py-20 md:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <motion.figure {...reveal} className="lg:col-span-5">
+              <div className="aspect-[4/5] overflow-hidden border border-white/10">
+                <img
+                  src="/images/baraka-blue.jpg"
+                  alt="Portrait of the poet Baraka Blue in a Moroccan fez and djellaba"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-[58%_center] grayscale"
+                />
+              </div>
+              <figcaption className="mt-3 text-[11px] text-white/40 font-light">Photo: barakablue.com</figcaption>
+            </motion.figure>
+
+            <motion.div {...reveal} transition={{ duration: 0.8, delay: 0.1 }} className="lg:col-span-7">
+              <span className="text-[#e9c98a] text-xs tracking-[0.25em] uppercase">After taraweeh, in the zawiya</span>
+              <h3 className="font-serif text-4xl md:text-6xl mt-4 leading-[1.05]">
+                Durus with <span className="italic text-[#e9c98a]">Baraka Blue</span>
+              </h3>
+              <p className="mt-6 text-lg text-white/85 font-light leading-relaxed">
+                When the prayer ends and the zawiya settles, the night belongs to the dars. This Ramadan, Baraka Blue joins us to teach.
+              </p>
+              <p className="mt-4 text-white/65 font-light leading-relaxed">
+                Baraka Blue is a poet, educator and the founder of the Rumi Center for Spirituality and the Arts. He holds an MA in
+                Islamic Studies, has studied with Sufi teachers across the Muslim world, and has spent more than twenty years with the
+                works of Rumi, Ibn &lsquo;Arabi and al-Ghazali. His teaching joins close reading of the classical texts with poetry and
+                practical insight, so that they become living guides for the self.
+              </p>
+              <blockquote className="mt-8 border-l-2 border-[#e9c98a]/60 pl-5 font-serif text-2xl md:text-3xl italic text-white/90 leading-snug">
+                The nature of the self, the meaning of love, and the path back to God.
+              </blockquote>
+              <div className="mt-8 flex flex-wrap gap-3 text-[11px] tracking-[0.2em] uppercase text-white/75">
+                <span className="border border-white/20 px-3 py-2">After taraweeh</span>
+                <span className="border border-white/20 px-3 py-2">In our zawiya</span>
+                <span className="border border-white/20 px-3 py-2">Poetry and remembrance</span>
+              </div>
+              <a
+                href={WHATSAPP + encodeURIComponent("Salam, I would like to join Ramadan at Daba Village with Baraka Blue.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-10 inline-flex items-center gap-2 bg-[#e9c98a] text-[#0f1a24] px-8 py-4 text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#f3d9a4] transition-colors"
+              >
+                Reserve your place <ArrowRight className="w-4 h-4" />
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
       {/* A day in Ramadan */}
-      <div id="ramadan-day" className="relative border-t border-white/10 bg-[#0c151e]">
+      <div id="ramadan-day" className="relative border-t border-white/10">
         <div className="container mx-auto px-4 py-20 md:py-28">
           <motion.div {...reveal} className="max-w-2xl mb-14">
             <span className="text-[#e9c98a] text-xs tracking-[0.25em] uppercase">The rhythm of the day</span>
@@ -243,14 +327,14 @@ export function RamadanProgram() {
             </p>
           </motion.div>
 
-          <ol className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          <ol className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
             {DAY.map((s, i) => (
               <motion.li
                 key={s.title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: (i % 4) * 0.08 }}
+                transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
                 className="relative pl-6 border-l border-[#e9c98a]/25"
               >
                 <span className="absolute -left-[5px] top-1 w-[9px] h-[9px] rounded-full bg-[#e9c98a]" aria-hidden="true" />
@@ -266,7 +350,7 @@ export function RamadanProgram() {
         </div>
       </div>
 
-      {/* Pillars */}
+      {/* Pillars and packages */}
       <div className="relative bg-[#FAF7F2] text-foreground">
         <div className="container mx-auto px-4 py-20 md:py-28">
           <motion.div {...reveal} className="text-center max-w-2xl mx-auto mb-14">
@@ -300,26 +384,58 @@ export function RamadanProgram() {
             ))}
           </div>
 
-          <motion.div
-            {...reveal}
-            className="mt-16 border border-border bg-background p-8 md:p-10 flex flex-col lg:flex-row lg:items-center gap-8 justify-between"
-          >
-            <div className="max-w-2xl">
-              <h4 className="font-serif text-3xl">Families, sisters' groups and solo guests welcome</h4>
-              <p className="mt-3 text-muted-foreground font-light leading-relaxed">
-                Stay for a few nights, for the last ten nights, or for the whole month. Iftar is included every evening.
-                Tell us your dates and who is coming, and we will send you the options.
+          <div id="ramadan-packages" className="scroll-mt-24 mt-24">
+            <motion.div {...reveal} className="text-center max-w-2xl mx-auto mb-14">
+              <span className="text-primary text-xs tracking-[0.25em] uppercase">Ramadan packages</span>
+              <h3 className="font-serif text-4xl md:text-5xl mt-4">Choose your stay</h3>
+              <p className="mt-4 text-muted-foreground font-light leading-relaxed">
+                Every package includes iftar each evening and the full daily programme, from dhikr at dawn to the dars with Baraka Blue.
               </p>
+            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PACKAGES.map((pk, i) => (
+                <motion.article
+                  key={pk.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className={`relative flex flex-col p-8 md:p-10 border ${
+                    pk.featured ? "bg-[#0f1a24] text-white border-[#0f1a24]" : "bg-background border-border"
+                  }`}
+                >
+                  {pk.featured && (
+                    <span className="absolute -top-3 left-8 bg-[#e9c98a] text-[#0f1a24] px-3 py-1 text-[10px] tracking-[0.2em] uppercase">
+                      Ideal for the last ten
+                    </span>
+                  )}
+                  <p className={`font-serif text-7xl leading-none ${pk.featured ? "text-[#e9c98a]" : "text-primary"}`}>{pk.nights}</p>
+                  <p className={`mt-2 text-[11px] tracking-[0.25em] uppercase ${pk.featured ? "text-white/60" : "text-muted-foreground"}`}>
+                    nights
+                  </p>
+                  <h4 className="font-serif text-3xl mt-6">{pk.name}</h4>
+                  <p className={`mt-3 font-light leading-relaxed flex-1 ${pk.featured ? "text-white/75" : "text-muted-foreground"}`}>
+                    {pk.text}
+                  </p>
+                  <a
+                    href={WHATSAPP + packageMsg(pk.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-8 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs tracking-[0.2em] uppercase transition-colors ${
+                      pk.featured
+                        ? "bg-[#e9c98a] text-[#0f1a24] hover:bg-[#f3d9a4]"
+                        : "border border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                    }`}
+                  >
+                    Ask about dates <ArrowRight className="w-4 h-4" />
+                  </a>
+                </motion.article>
+              ))}
             </div>
-            <a
-              href={WHATSAPP + RAMADAN_MSG}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary/90 transition-colors"
-            >
-              Ask about Ramadan dates <ArrowRight className="w-4 h-4" />
-            </a>
-          </motion.div>
+            <p className="mt-8 text-center text-sm text-muted-foreground font-light">
+              Families, sisters' groups and solo guests are all welcome. Tell us who is coming and we will send you the options.
+            </p>
+          </div>
         </div>
       </div>
     </section>
