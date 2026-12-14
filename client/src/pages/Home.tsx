@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Leaf, Moon, Sun, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { RamadanProgram, SevenSaintsExcursion } from "@/components/RamadanProgram";
+import { EquestrianCentre } from "@/components/EquestrianCentre";
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
@@ -382,6 +383,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <EquestrianCentre />
 
       {/* Pricing & Packages */}
       <section id="retreats" className="py-24 bg-background">
