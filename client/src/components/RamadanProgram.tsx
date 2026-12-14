@@ -64,7 +64,7 @@ const HIGHLIGHTS = [
   { icon: Feather, label: "Durus with Baraka Blue after taraweeh" },
   { icon: Moon, label: "Taraweeh and qiyam in our zawiya" },
   { icon: BookOpen, label: "Quran hifz for adults and children" },
-  { icon: Wind, label: "Breathing and Pilates classes" },
+  { icon: Wind, label: "Breathing and Pilates for ladies" },
 ];
 
 const DAY = [
@@ -81,12 +81,6 @@ const DAY = [
     text: "Memorisation circles for adults, and a programme of their own for children. Everyone goes at their own pace.",
   },
   {
-    time: "Late morning",
-    icon: Wind,
-    title: "Breathing and Pilates",
-    text: "Gentle classes made for the fasting body: breathwork to steady the mind, and Pilates to keep you strong and supple through the month.",
-  },
-  {
     time: "After Dhuhr",
     icon: Users,
     title: "Tadhakkur",
@@ -95,8 +89,8 @@ const DAY = [
   {
     time: "Afternoon",
     icon: Footprints,
-    title: "Walks, villages and the horses",
-    text: "Nature walks through the orchards, visits to the villages nearby, and quiet time with the horses and the animals of the farm.",
+    title: "Horse riding",
+    text: "Ride out through the olive groves with one of our instructors, or take a class in the arena. Nature walks and visits to the villages nearby for those who prefer to stay on foot.",
   },
   {
     time: "Before Maghrib",
@@ -143,8 +137,8 @@ const PILLARS = [
     img: "/images/breathwork-courtyard.jpg",
     alt: "Guests lying on mats beside the courtyard pool at dusk",
     eyebrow: "Body and breath",
-    title: "Breathing and Pilates",
-    text: "Fasting asks a lot of the body. Short, gentle classes help you breathe deeply, stay mobile and keep your energy for the nights.",
+    title: "Breathing and Pilates for ladies",
+    text: "Fasting asks a lot of the body. Gentle classes for the sisters help you breathe deeply, stay mobile and keep your energy for the nights.",
   },
   {
     img: "/images/horse 2.webp",
