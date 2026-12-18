@@ -154,15 +154,15 @@ const PACKAGES = [
   {
     nights: "10",
     name: "Ten nights",
-    text: "Ramadan in three blocks of ten nights. Come for one, or stay for two.",
-    dates: ["8 to 18 February", "19 February to 1 March", "1 to 10 March, the last ten nights"],
+    text: "Ramadan in three blocks of about ten days. Come for one, or stay for two.",
+    dates: ["Mon 8 Feb to Wed 17 Feb", "Thu 18 Feb to Sat 27 Feb", "Sun 28 Feb to Mon 8 Mar (or Tue 9 Mar), the last ten nights"],
     featured: true,
   },
   {
     nights: "30",
     name: "The whole month",
     text: "All of Ramadan, from the first taraweeh to the last. Time for real progress in hifz, for khalwa and for the deen.",
-    dates: ["8 February to 10 March"],
+    dates: ["Mon 8 Feb to Mon 8 Mar (or Tue 9 Mar)"],
   },
 ];
 
@@ -433,7 +433,7 @@ export function RamadanProgram() {
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-muted-foreground font-light">
-              Dates follow the moon sighting and may move by a day. Families, sisters' groups and solo guests are all welcome.
+              The last day depends on the moon sighting for Eid. Families, sisters' groups and solo guests are all welcome.
             </p>
           </div>
         </div>
