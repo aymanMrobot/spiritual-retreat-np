@@ -12,6 +12,7 @@ import {
   Feather,
   MapPin,
   Wind,
+  CalendarDays,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -151,20 +152,17 @@ const PILLARS = [
 
 const PACKAGES = [
   {
-    nights: "5",
-    name: "Five nights",
-    text: "A first taste of Ramadan at Daba Village. Long enough to settle into the rhythm of the days and leave lighter.",
-  },
-  {
     nights: "10",
     name: "Ten nights",
-    text: "Any ten nights of the month, or the last ten, when the believers seek Laylat al-Qadr.",
+    text: "Ramadan in three blocks of ten nights. Come for one, or stay for two.",
+    dates: ["8 to 18 February", "19 February to 1 March", "1 to 10 March, the last ten nights"],
     featured: true,
   },
   {
     nights: "30",
     name: "The whole month",
     text: "All of Ramadan, from the first taraweeh to the last. Time for real progress in hifz, for khalwa and for the deen.",
+    dates: ["8 February to 10 March"],
   },
 ];
 
@@ -199,7 +197,7 @@ export function RamadanProgram() {
             <p className="mt-5 text-white/70 font-light leading-relaxed">
               The days follow the rhythm of the prayers: dhikr in nature at dawn, hifz circles, walks out to the villages, a circle of
               reminder after Dhuhr, amdah and du'a as the sun goes down, iftar together as a community, then taraweeh and a dars with
-              Baraka Blue. Stay five nights, ten nights or the whole month.
+              Baraka Blue. Stay ten nights or the whole month.
             </p>
             <p className="mt-4 text-xs tracking-wide text-white/50">{RAMADAN_DATES}.</p>
 
@@ -386,7 +384,7 @@ export function RamadanProgram() {
                 Every package includes iftar each evening and the full daily programme, from dhikr at dawn to the dars with Baraka Blue.
               </p>
             </motion.div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {PACKAGES.map((pk, i) => (
                 <motion.article
                   key={pk.name}
@@ -400,7 +398,7 @@ export function RamadanProgram() {
                 >
                   {pk.featured && (
                     <span className="absolute -top-3 left-8 bg-[#e9c98a] text-[#0f1a24] px-3 py-1 text-[10px] tracking-[0.2em] uppercase">
-                      Ideal for the last ten
+                      Three dates to choose from
                     </span>
                   )}
                   <p className={`font-serif text-7xl leading-none ${pk.featured ? "text-[#e9c98a]" : "text-primary"}`}>{pk.nights}</p>
@@ -411,6 +409,14 @@ export function RamadanProgram() {
                   <p className={`mt-3 font-light leading-relaxed flex-1 ${pk.featured ? "text-white/75" : "text-muted-foreground"}`}>
                     {pk.text}
                   </p>
+                  <ul className={`mt-6 border-t pt-5 space-y-2.5 text-sm ${pk.featured ? "border-white/15" : "border-border"}`}>
+                    {pk.dates.map((d) => (
+                      <li key={d} className="flex items-start gap-2.5">
+                        <CalendarDays className={`w-4 h-4 mt-0.5 shrink-0 ${pk.featured ? "text-[#e9c98a]" : "text-primary"}`} />
+                        <span className={pk.featured ? "text-white/90" : "text-foreground"}>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <a
                     href={WHATSAPP + packageMsg(pk.name)}
                     target="_blank"
@@ -427,7 +433,7 @@ export function RamadanProgram() {
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-muted-foreground font-light">
-              Families, sisters' groups and solo guests are all welcome. Tell us who is coming and we will send you the options.
+              Dates follow the moon sighting and may move by a day. Families, sisters' groups and solo guests are all welcome.
             </p>
           </div>
         </div>
