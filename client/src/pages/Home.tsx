@@ -78,7 +78,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <header className="relative h-screen w-full overflow-hidden flex items-center justify-center">
+      <header className="relative min-h-screen md:h-screen md:min-h-[840px] md:max-h-[960px] w-full overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 z-0">
           <img
             src="/images/bcb342b6-2d37-4527-b612-f345c7b7f52d.webp"
@@ -88,15 +88,20 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50" />
         </div>
 
-        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+        <div className="relative z-10 text-center text-white px-4 pt-28 pb-24 md:pt-16 md:pb-0 max-w-4xl mx-auto">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
             className="flex flex-col items-center gap-6"
           >
-            <motion.a variants={fadeIn} href="#ramadan" className="inline-flex items-center gap-2 border border-white/40 bg-black/25 backdrop-blur-sm px-4 py-2 text-[11px] tracking-[0.25em] uppercase text-white hover:bg-white hover:text-black transition-colors">
-              <Moon className="w-3.5 h-3.5 text-gold" /> Ramadan 2027 at Daba Village <ArrowRight className="w-3.5 h-3.5" />
+            <motion.a variants={fadeIn} href="#ramadan" className="group inline-flex items-center gap-3 md:gap-4 border border-gold/70 bg-black/35 backdrop-blur-sm px-6 py-4 md:px-9 md:py-5 text-xs md:text-base tracking-[0.25em] uppercase text-white shadow-lg hover:bg-gold hover:border-gold transition-colors">
+              <Moon className="w-5 h-5 md:w-6 md:h-6 text-gold group-hover:text-white transition-colors" />
+              <span className="flex flex-col items-start text-left leading-snug">
+                <span className="font-medium">Ramadan 2027 at Daba Village</span>
+                <span className="text-[10px] md:text-xs tracking-[0.2em] text-white/75 normal-case">Now booking: ten nights or the whole month</span>
+              </span>
+              <ArrowRight className="w-4 h-4 md:w-5 md:h-5 shrink-0" />
             </motion.a>
             <motion.span variants={fadeIn} className="font-sans text-sm md:text-base tracking-[0.3em] uppercase text-gold">
               Daba Village Retreats
@@ -107,7 +112,7 @@ export default function Home() {
             <motion.p variants={fadeIn} className="font-sans text-lg md:text-xl max-w-2xl mx-auto font-light opacity-90 mt-4">
               A sanctuary for the soul. Join us at Daba Village for a transformative journey of Tazkiyah (purification), reflection, and spiritual reconnection amidst the tranquility of the Moroccan landscape.
             </motion.p>
-            <motion.div variants={fadeIn} className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center">
+            <motion.div variants={fadeIn} className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-4 items-center justify-center">
               <Button className="bg-gold text-white hover:bg-gold/90 rounded-none px-8 py-6 text-sm tracking-widest uppercase border border-gold" asChild>
                 <a href="/retreats">
                   Explore Our Retreats
@@ -122,7 +127,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/70">
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 animate-bounce text-white/70">
           <span className="text-xs tracking-widest uppercase">Scroll</span>
         </div>
       </header>
