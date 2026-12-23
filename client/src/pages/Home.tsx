@@ -113,11 +113,6 @@ export default function Home() {
               A sanctuary for the soul. Join us at Daba Village for a transformative journey of Tazkiyah (purification), reflection, and spiritual reconnection amidst the tranquility of the Moroccan landscape.
             </motion.p>
             <motion.div variants={fadeIn} className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-4 items-center justify-center">
-              <Button className="bg-gold text-white hover:bg-gold/90 rounded-none px-8 py-6 text-sm tracking-widest uppercase border border-gold" asChild>
-                <a href="/retreats">
-                  Explore Our Retreats
-                </a>
-              </Button>
               <Button variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black rounded-none px-8 py-6 text-sm tracking-widest uppercase" asChild>
                 <a href="https://dabavillage.uk/" target="_blank" rel="noopener noreferrer">
                   Back to Daba Village Main Site
